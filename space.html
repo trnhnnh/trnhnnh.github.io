@@ -1,139 +1,164 @@
 
-let gameState = 0;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
 
-const gameOutput = document.getElementById('gameOutput');
-const startButton = document.getElementById('startButton');
-const aboutSection = document.getElementById('aboutSection');
-const closeAboutBtn = document.getElementById('closeAboutBtn');
+    <title>space</title>
 
-// Hide the game initially
-aboutSection.style.display = 'none';
+    <link rel="icon" href="spaghetti_yum.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
 
-// Open the game when clicking anywhere on the page
-document.addEventListener('click', (event) => {
-    if (event.target.closest('a, button, #aboutSection')) {
-        return;
-    }
+<body>
+    <a href="index.html" class="back-home">home</a>
 
-    if (aboutSection.style.display === 'none') {
-        aboutSection.style.display = 'block';
-    }
-});
+    <div class="container">
+        <h1 class="header">SPACE!</h1>
+        <p>click anywhere on the page to embark on an interactive journey through space exploration.</p>
+        <div id="triggerArea"></div>
+    </div>
 
-// Start the journey
-startButton.onclick = startGame;
+    <div class="about-section" id="aboutSection" style="display: none;">
+        <h1>SPACE!</h1>
 
-function startGame() {
-    switch (gameState) {
-        case 0:
-            gameState = 1;
+        <p>As humanity prepares to leave Earth and attempts to conquer the vast galaxy, you find yourself aboard a spaceship headed toward a new world.</p>
 
-            gameOutput.textContent =
-                'You are on your spaceship, headed to a new planet. Do you want to proceed with colonizing or reconsider?';
+        <div id="gameOutput"></div>
 
-            startButton.textContent = 'Make a Decision';
+        <button id="startButton">Start the Journey</button>
+        <button class="close-btn" id="closeAboutBtn">Close</button>
+    </div>
 
-            startButton.onclick = () =>
-                makeDecision(
-                    ['reconsider', 'colonize'],
-                    handleColonizationDecision
-                );
-            break;
+    <footer class="footer">
+        <p>contact: trnhnnh@gmail.com</p>
+    </footer>
 
-        case 2:
-            gameOutput.textContent =
-                'After a long journey through space, you discover a mysterious planet. Do you want to land or continue exploring?';
+    <script>
+        let gameState = 0;
 
-            startButton.textContent = 'Make a Decision';
+        const gameOutput = document.getElementById('gameOutput');
+        const startButton = document.getElementById('startButton');
+        const aboutSection = document.getElementById('aboutSection');
+        const closeAboutBtn = document.getElementById('closeAboutBtn');
 
-            startButton.onclick = () =>
-                makeDecision(
-                    ['land', 'explore'],
-                    handlePlanetDecision
-                );
-            break;
+        document.addEventListener('click', (event) => {
+            if (event.target.closest('a, button, #aboutSection')) {
+                return;
+            }
 
-        case 10:
-            endGame(
-                "You've decided to prioritize Earth's survival."
-            );
-            break;
-    }
-}
+            if (aboutSection.style.display === 'none') {
+                aboutSection.style.display = 'block';
+            }
+        });
 
-// Ask the player to make a choice
-function makeDecision(validChoices, callback) {
-    const input = prompt(
-        `Choose: ${validChoices.join(' / ')}`
-    );
-
-    // Allow the player to cancel
-    if (input === null) return;
-
-    const choice = input.trim().toLowerCase();
-
-    if (validChoices.includes(choice)) {
-        callback(choice);
-    } else {
-        alert('Invalid choice. Please try again.');
-    }
-}
-
-// First decision
-function handleColonizationDecision(choice) {
-    if (choice === 'reconsider') {
-        gameState = 10;
-        startGame();
-    } else {
-        gameState = 2;
-
-        gameOutput.textContent =
-            'The mission begins... Your spaceship travels deeper into the galaxy.';
-
-        startButton.textContent = 'Continue';
         startButton.onclick = startGame;
-    }
-}
 
-// Second decision
-function handlePlanetDecision(choice) {
-    if (choice === 'land') {
-        endGame(
-            'You land on the mysterious planet and begin building a new civilization.'
-        );
-    } else {
-        endGame(
-            'You continue exploring the galaxy in search of a better world.'
-        );
-    }
-}
+        function startGame() {
+            switch (gameState) {
+                case 0:
+                    gameState = 1;
 
-// End the journey
-function endGame(message) {
-    gameState = 10;
+                    gameOutput.textContent =
+                        'You are on your spaceship, headed to a new planet. Do you want to proceed with colonizing or reconsider?';
 
-    gameOutput.textContent =
-        message + ' Would you like to start over?';
+                    startButton.textContent = 'Make a Decision';
 
-    startButton.textContent = 'Start Again';
+                    startButton.onclick = () =>
+                        makeDecision(
+                            ['reconsider', 'colonize'],
+                            handleColonizationDecision
+                        );
+                    break;
 
-    startButton.onclick = () => {
-        resetGame();
-        startGame();
-    };
-}
+                case 2:
+                    gameOutput.textContent =
+                        'After a long journey through space, you discover a mysterious planet. Do you want to land or continue exploring?';
 
-// Reset the game
-function resetGame() {
-    gameState = 0;
-    gameOutput.textContent = '';
-    startButton.textContent = 'Start the Journey';
-    startButton.onclick = startGame;
-}
+                    startButton.textContent = 'Make a Decision';
 
-// Close the game
-closeAboutBtn.addEventListener('click', (event) => {
-    event.stopPropagation();
-    aboutSection.style.display = 'none';
-    resetGame();
-});
+                    startButton.onclick = () =>
+                        makeDecision(
+                            ['land', 'explore'],
+                            handlePlanetDecision
+                        );
+                    break;
+            }
+        }
+
+        function makeDecision(validChoices, callback) {
+            const input = prompt(
+                `Choose: ${validChoices.join(' / ')}`
+            );
+
+            if (input === null) return;
+
+            const choice = input.trim().toLowerCase();
+
+            if (validChoices.includes(choice)) {
+                callback(choice);
+            } else {
+                alert('Invalid choice. Please try again.');
+            }
+        }
+
+        function handleColonizationDecision(choice) {
+            if (choice === 'reconsider') {
+                endGame(
+                    "You've decided to prioritize Earth's survival."
+                );
+            } else {
+                gameState = 2;
+
+                gameOutput.textContent =
+                    'The mission begins... Your spaceship travels deeper into the galaxy.';
+
+                startButton.textContent = 'Continue';
+                startButton.onclick = startGame;
+            }
+        }
+
+        function handlePlanetDecision(choice) {
+            if (choice === 'land') {
+                endGame(
+                    'You land on the mysterious planet and begin building a new civilization.'
+                );
+            } else {
+                endGame(
+                    'You continue exploring the galaxy in search of a better world.'
+                );
+            }
+        }
+
+        function endGame(message) {
+            gameState = 10;
+
+            gameOutput.textContent =
+                message + ' Would you like to start over?';
+
+            startButton.textContent = 'Start Again';
+
+            startButton.onclick = () => {
+                resetGame();
+                startGame();
+            };
+        }
+
+        function resetGame() {
+            gameState = 0;
+            gameOutput.textContent = '';
+            startButton.textContent = 'Start the Journey';
+            startButton.onclick = startGame;
+        }
+
+        closeAboutBtn.addEventListener('click', (event) => {
+            event.stopPropagation();
+            aboutSection.style.display = 'none';
+            resetGame();
+        });
+    </script>
+</body>
+</html>
