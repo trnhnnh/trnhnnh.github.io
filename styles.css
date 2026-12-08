@@ -40,6 +40,16 @@ body {
     text-align: center;
     padding: 10px 0;
     font-size: 1rem;
+    position: relative;
+    z-index: 10;
+    user-select: text;
+    -webkit-user-select: text;
+    pointer-events: auto;
+}
+
+.footer * {
+    user-select: text;
+    -webkit-user-select: text;
 }
 
 /* ===== ABOUT PAGE ===== */
