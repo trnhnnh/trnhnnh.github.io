@@ -6,7 +6,7 @@ html, body {
     font-family: 'VT323', monospace;
     background-color: black;
     color: white;
-    cursor: url('shootingstar.png') 0 0, auto;
+    cursor: url('shootingstar.png') 13 110, auto;
 }
 
 body {
@@ -18,7 +18,7 @@ body {
 
 /* ===== CUSTOM CURSOR ===== */
 * {
-    cursor: url('shootingstar.png') 0 0, auto !important;
+    cursor: url('shootingstar.png') 13 110, auto !important;
 }
 
 /* ===== NAV LINKS ===== */
@@ -77,7 +77,7 @@ body {
 
 #triggerArea {
     height: 50vh;
-    cursor: url('shootingstar.png') 0 0, pointer;
+    cursor: url('shootingstar.png') 13 110, pointer;
 }
 
 .about-section {
@@ -108,7 +108,7 @@ button {
     border: none;
     padding: 10px 20px;
     font-size: 1rem;
-    cursor: url('shootingstar.png') 0 0, pointer;
+    cursor: url('shootingstar.png') 13 110, pointer;
     margin: 5px;
 }
 
